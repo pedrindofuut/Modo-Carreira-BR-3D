@@ -1,0 +1,41 @@
+
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: barichello/godot-ci:4.4
+
+    steps:
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
+
+      - name: Organizar projeto
+        run: |
+          mkdir -p scripts scenes build
+          mv dados.gd scripts/dados.gd
+          mv main.gd scripts/main.gd
+          mv match_3d.gd scripts/match_3d.gd
+          mv Main.tscn scenes/Main.tscn
+          mv Match3D.tscn scenes/Match3D.tscn
+
+      - name: Importar projeto
+        run: godot --headless --editor --path . --import
+
+      - name: Gerar APK
+        run: |
+          godot --headless --path . --export-debug "Android Debug" build/ModoCarreiraBR.apk
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Modo-Carreira-BR-APK
+          path: build/ModoCarreiraBR.apk
+          if-no-files-found: error
+          
