@@ -1,0 +1,23 @@
+MODO CARREIRA BR 3D - BUILD AUTOMÁTICO DE APK
+
+Este pacote inclui o projeto e um workflow do GitHub Actions para compilar um APK Android de teste.
+
+COMO USAR PELO CELULAR
+1. Extraia este ZIP no celular.
+2. Entre em https://github.com e crie uma conta ou entre na sua.
+3. Crie um repositório novo chamado Modo-Carreira-BR-3D.
+4. Envie TODOS os arquivos e pastas desta pasta para a raiz do repositório.
+   IMPORTANTE: inclua a pasta oculta .github e o arquivo export_presets.cfg.
+5. Abra a aba Actions do repositório.
+6. Se aparecer um aviso, confirme "I understand my workflows, go ahead and enable them".
+7. Abra "Gerar APK Android" e toque em "Run workflow" (ou aguarde o build iniciado pelo envio).
+8. Quando terminar com marca verde, abra a execução e baixe o artefato "Modo-Carreira-BR-APK".
+9. Extraia o ZIP do artefato e instale ModoCarreiraBR.apk.
+
+NOTAS
+- O primeiro APK será uma versão de teste/debug.
+- Não precisa criar senha de assinatura nem cadastrar cartão.
+- O APK só será gerado se o projeto compilar corretamente no ambiente do GitHub.
+- O projeto usa a imagem barichello/godot-ci:4.4 e templates Godot 4.4.
+- Se o projeto original foi criado com recursos exclusivos de uma versão posterior do Godot, o build pode acusar incompatibilidade; nesse caso, ajuste a versão da imagem e dos templates para a mesma versão do editor usado.
+- APK ainda não foi compilado nesta etapa; o GitHub Actions fará a compilação na nuvem.
