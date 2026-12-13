@@ -63,18 +63,49 @@ jobs:
             -keypass android -keyalg RSA -keysize 2048 \
             -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Configurar assinatura
+      
+      - name: Configurar assinatura e Android
         run: |
           python3 - <<'PY'
           import os
+          import re
+
+          # Corrigir o preset Android
           p = "export_presets.cfg"
           s = open(p).read()
+
+          s = re.sub(
+              r'(?m)^gradle_build/min_sdk=.*$',
+              'gradle_build/min_sdk=""',
+              s
+          )
+          s = re.sub(
+              r'(?m)^gradle_build/target_sdk=.*$',
+              'gradle_build/target_sdk=""',
+              s
+          )
+
           s = s.replace(
               '[preset.0.options]',
               '[preset.0.options]\nkeystore/debug="' + os.environ["GITHUB_WORKSPACE"] + '/debug.keystore"\nkeystore/debug_user="androiddebugkey"\nkeystore/debug_password="android"'
           )
+
+          open(p, "w").write(s)
+
+          # Habilitar ETC2/ASTC no projeto
+          p = "project.godot"
+          s = open(p).read()
+          setting = "textures/vram_compression/import_etc2_astc=true"
+
+          if "textures/vram_compression/import_etc2_astc" not in s:
+              if "[rendering]" in s:
+                  s = s.replace("[rendering]", "[rendering]\n" + setting, 1)
+              else:
+                  s += "\n[rendering]\n" + setting + "\n"
+
           open(p, "w").write(s)
           PY
+          
 
       - name: Importar projeto
         run: |
